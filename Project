@@ -1,0 +1,292 @@
+//1.ToDoList.Java
+
+public class ToDoList {
+    private TaskNode head;
+
+    public ToDoList() {
+        head = null;
+    }
+
+    public void addTask(String title) {
+        TaskNode newNode = new TaskNode(title);
+        if (head == null) {
+            head = newNode;
+        } else {
+            TaskNode curr = head;
+            while (curr.next != null) {
+                curr = curr.next;
+            }
+            curr.next = newNode;
+        }
+    }
+
+    public boolean deleteTask(String title) {
+        if (head == null) {
+            return false;
+        }
+        if (head.title.equals(title)) {
+            head = head.next;
+            return true;
+        }
+        TaskNode curr = head;
+        while (curr.next != null && !curr.next.title.equals(title)) {
+            curr = curr.next;
+        }
+        if (curr.next == null) {
+            return false;
+        }
+        curr.next = curr.next.next;
+        return true;
+    }
+
+    public boolean contains(String title) {
+        TaskNode curr = head;
+        while (curr != null) {
+            if (curr.title.equals(title)) {
+                return true;
+            }
+            curr = curr.next;
+        }
+        return false;
+    }
+
+    public void printTasks() {
+        if (head == null) {
+            System.out.println("Your Tasks: (none)");
+        } else {
+            System.out.println("Your Tasks:");
+            TaskNode curr = head;
+            while (curr != null) {
+                System.out.println("- " + curr.title);
+                curr = curr.next;
+            }
+        }
+    }
+}
+
+//2.Main.java
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ToDoList list = new ToDoList();
+        boolean running = true;
+
+        while (running) {
+            System.out.println("\n1. Add task\n2. Delete task\n3. View all tasks\n4. Search for a task\n5. Exit");
+            System.out.print("Enter choice: ");
+            String input = sc.nextLine().trim();
+
+            int choice;
+            try {
+                choice = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid choice. Please enter a number between 1 and 5.");
+                continue;
+            }
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter task title: ");
+                    String title = sc.nextLine().trim();
+                    if (title.isEmpty()) {
+                        System.out.println("Title cannot be empty.");
+                    } else {
+                        list.addTask(title);
+                        System.out.println("Task added!");
+                    }
+                    break;
+
+                case 2:
+                    System.out.print("Enter task title to delete: ");
+                    String toDelete = sc.nextLine().trim();
+                    boolean deleted = list.deleteTask(toDelete);
+                    System.out.println(deleted ? "Task deleted." : "Task not found.");
+                    break;
+
+                case 3:
+                    list.printTasks();
+                    break;
+
+                case 4:
+                    System.out.print("Enter title to search: ");
+                    String query = sc.nextLine().trim();
+                    boolean found = list.contains(query);
+                    System.out.println(found ? "Found!" : "Not found.");
+                    break;
+
+                case 5:
+                    System.out.println("Exiting. Goodbye!");
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Please choose between 1 and 5.");
+                    break;
+            }
+        }
+
+        sc.close();
+    }
+}
+
+//3.TaskNode.java
+public class TaskNode {
+    String title;
+    TaskNode next;
+
+    public TaskNode(String title) {
+        this.title = title;
+        this.next = null;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
